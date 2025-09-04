@@ -1,7 +1,7 @@
 # Welcome
 Welcome to the documentation
-## Images
+# Images
 
-## Documents
+# Documents
 
-## Files
+# Files
