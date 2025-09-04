@@ -1,0 +1,3 @@
+# ChronoQuest Wiki
+## Home
+___
