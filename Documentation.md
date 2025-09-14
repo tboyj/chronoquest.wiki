@@ -23,28 +23,28 @@ Welcome to the documentation
 
 ## 🔍 Function Summary
 
-### `AddItem(Item addingItem)`  
+### 1. `AddItem(Item addingItem)`  
 - Search for an existing stackable item using `inventory.Find(...)`  
 - If found and capacity remains, increase `existingItem.quantity`  
 - If stack full or non-stackable, call `AssignSlot(addingItem)`  
 - Invoke `RefreshAllGUISlots()` to notify the UI  
 
-### `AssignSlot(Item addingItem)`  
+### 2. `AssignSlot(Item addingItem)`  
 - Iterate from index `0` until an empty slot (`item == null`) is found  
 - Place `addingItem` into the first free slot  
 - Log the final index for debugging with `Debug.Log(...)`  
 
-### `RemoveItem(int index)`  
+### 3. `RemoveItem(int index)`  
 - Fetch the target `Item` via `GetItemFromIndex(index)`  
 - If `quantity > 1`, decrement; otherwise remove and append an empty `Item`  
 - Call `RefreshAllGUISlots()` for UI update  
 
-### Pickup Handling  
+### 4. Pickup Handling  
 - `OnTriggerEnter(Collider)` sets `currentStorable` and `objectInTrigger`  
 - `OnTriggerExit(Collider)` clears trigger flags  
 - In `Update()`, on `KeyCode.E` when `objectInTrigger`, calls `AddItem(currentStorable.ReturnItemForInventory())`  
 
-### `RefreshAllGUISlots()`  
+### 5. `RefreshAllGUISlots()`  
 - Uses `FindObjectsOfType<ItemGUI>()` to retrieve every slot UI  
 - Calls `RefreshFromInventory()` on each to sync visuals to data  
 
