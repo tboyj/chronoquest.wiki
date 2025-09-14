@@ -1,6 +1,6 @@
-# **Welcome**
+# **:wave: Welcome**
 Welcome to the documentation
-# InventoryScript
+# 📝 InventoryScript
 
 ## 🧩 Feature Summary
 
@@ -52,10 +52,11 @@ Welcome to the documentation
 ## 🧠 Design Notes
 
 - Multipanel UI  
-  We envisioned a page-based inventory that let players flip through their inventory using a page system so that it could form within a single grid. Under the hood, this would involve indexing panels in `panels` and calling a method like `ShowPanel(int index)` to activate one `RectTransform` while hiding others. By deferring this, we kept the initial interface simpler but retained the list of `panels` and the `inventoriesRoot` setup so adding tabs later requires only wiring up panel toggles rather than rewriting the inventory flow.
+  We envisioned a page-based inventory that let players flip through their inventory using a page system so that it could form within a single grid. Under the hood, this would involve indexing panels and calling a method like `ShowPanel(int index)` to activate one `RectTransform` while hiding others. 
+However, during development, the tabbed interface was removed in favor of a single paged inventory layout to streamline implementation and reduce UI complexity. This decision allowed for faster iteration and a more focused design pass, while still retaining the underlying structure—such as the `panels` list and `inventoriesRoot`—to support future expansion. If tab toggles or multi-page switching are reintroduced later, they can be layered on without needing to rewrite the core inventory logic.
 
 - Hotbar Null Deselection  
-  We debated clearing the active selection when a player clicked an empty hotbar slot (`slotIndex` set to `-1`) so that no item remained “in hand.” Implementing this would require detecting a `null` target in `OnDrop(PointerEventData)` or adding a `Deselect()` method called from `SetSelectedIndex(-1)`. For executive simplicity and to avoid extra edge cases—like what to do with a partially dragged ghost image—we kept the hotbar selection persistent. The code still supports a `GetSelectedIndex()` returning `-1`, so adding true deselection later is a matter of plugging in a simple conditional.
+  We debated clearing the active selection when a player clicked an empty hotbar slot (`slotIndex` set to `-1`) so that no item remained “in hand.” Implementing this would require detecting a `null` target in `OnDrop(PointerEventData)` in order to switch to null. Due to recurring issues with ghost items—such as lingering visuals, misaligned drag targets, and inconsistent raycast behavior—we opted to keep hotbar selection persistent. This approach reduced the number of edge cases around null selection and drag cleanup, especially when interacting with empty slots or rapidly switching items. By maintaining a stable selection state, we avoided the need for additional deselect logic and ensured smoother drag-and-drop flow across both hotbar and inventory slots.
 
 - Centralized Inventory Logic  
   By consolidating all add, remove, and lookup operations in `InventoryScript`, we ensured that the inventory data remains the single source of truth. This centralization means that regardless of how many UI panels or hotbars you introduce, they all call into the same methods—`AddItem()`, `RemoveItem()`, and `GetItemFromIndex()`. It prevents divergent behavior across UI variations and makes future features—like panel-specific filters or deselect logic—simply additional layers on top of the existing data pipeline.
