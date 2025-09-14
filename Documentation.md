@@ -1,4 +1,4 @@
-# **:wave: Welcome**
+# **👋 Welcome**
 Welcome to the documentation
 # 📝 InventoryScript
 
